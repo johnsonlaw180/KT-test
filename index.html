@@ -1,0 +1,3082 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智能答题系统</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+    
+    <!-- 题库数据 -->
+    <script>
+        const completeQuestionBank = [
+  {
+    "id": 1,
+    "question": "V9多联机可以搭配V8平台所有室内机使用。",
+    "type": "是非题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "是",
+      "B": "否"
+    },
+    "answer": "正确",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 2,
+    "question": "V9多联机可以和V8标准系列室外机组合使用。",
+    "type": "是非题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "是",
+      "B": "否"
+    },
+    "answer": "错误",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 3,
+    "question": "V9多联机全系列采用美的自主研发的喷气增焓涡旋式压缩机。",
+    "type": "是非题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "是",
+      "B": "否"
+    },
+    "answer": "错误",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 4,
+    "question": "V9多联机电控盒防护等级IP68需要在出厂前定制实现。",
+    "type": "是非题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "是",
+      "B": "否"
+    },
+    "answer": "错误",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 5,
+    "question": "美的V9多联机全系列采用三相平衡无零线设计，行业首创。",
+    "type": "是非题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "是",
+      "B": "否"
+    },
+    "answer": "错误",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 6,
+    "question": "美的V9多联机单模块最大（）HP，最多（）台并联。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "42,3",
+      "B": "42,4",
+      "C": "46,4",
+      "D": "46,3"
+    },
+    "answer": "D",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 7,
+    "question": "V9多联机通过全系列四面换热器设计提升了（）%的换热面积。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "15",
+      "B": "20",
+      "C": "25",
+      "D": "30"
+    },
+    "answer": "C",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 8,
+    "question": "V9多联机-30℃超低温制热运行时，制热量不衰减。",
+    "type": "是非题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "是",
+      "B": "否"
+    },
+    "answer": "错误",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 9,
+    "question": "V9多联机在52℃高温制冷工况下，制冷量衰减不超过（）%。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "5",
+      "B": "10",
+      "C": "15",
+      "D": "20"
+    },
+    "answer": "B",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 10,
+    "question": "V9多联机采用双后备运转技术，可保证在（）%室内机故障时，系统仍能正常运行。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "5",
+      "B": "10",
+      "C": "15",
+      "D": "20"
+    },
+    "answer": "D",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 11,
+    "question": "V9多联机支持（）台室内机同时控制。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "64",
+      "B": "128",
+      "C": "256",
+      "D": "512"
+    },
+    "answer": "C",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 12,
+    "question": "V9多联机室内机与室外机最大配比率为（）%。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "110",
+      "B": "120",
+      "C": "130",
+      "D": "140"
+    },
+    "answer": "D",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 13,
+    "question": "V9多联机标配（）年包修服务。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "2",
+      "B": "3",
+      "C": "5",
+      "D": "6"
+    },
+    "answer": "D",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 14,
+    "question": "V9多联机采用（）技术，实现±0.5℃精确控温。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "PID变频",
+      "B": "EVI喷气增焓",
+      "C": "冷媒环",
+      "D": "双转子压缩机"
+    },
+    "answer": "A",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 15,
+    "question": "V9多联机室外机尺寸（宽×深×高）为（）mm。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "900×450×1750",
+      "B": "950×450×1800",
+      "C": "1000×450×1850",
+      "D": "1050×450×1900"
+    },
+    "answer": "B",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 16,
+    "question": "V9多联机噪音最低可达（）dB(A)。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "42",
+      "B": "45",
+      "C": "48",
+      "D": "51"
+    },
+    "answer": "A",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 17,
+    "question": "V9多联机采用（）技术，实现-30℃超低温制热。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "EVI喷气增焓",
+      "B": "双级压缩",
+      "C": "变频控制",
+      "D": "热泵技术"
+    },
+    "answer": "A",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 18,
+    "question": "V9多联机支持（）种室内机类型。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "5",
+      "B": "6",
+      "C": "7",
+      "D": "8"
+    },
+    "answer": "C",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 19,
+    "question": "V9多联机能效等级达到（）级。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "1",
+      "B": "2",
+      "C": "3",
+      "D": "4"
+    },
+    "answer": "A",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 20,
+    "question": "V9多联机采用（）技术，实现智能除霜。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "模糊控制",
+      "B": "智能预测",
+      "C": "自适应",
+      "D": "AI学习"
+    },
+    "answer": "B",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 21,
+    "question": "V9多联机支持（）种控制方式。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "3",
+      "B": "4",
+      "C": "5",
+      "D": "6"
+    },
+    "answer": "C",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 22,
+    "question": "V9多联机最大配管长度为（）米。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "100",
+      "B": "120",
+      "C": "150",
+      "D": "200"
+    },
+    "answer": "C",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 23,
+    "question": "V9多联机最大高低差为（）米。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "30",
+      "B": "40",
+      "C": "50",
+      "D": "60"
+    },
+    "answer": "C",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 24,
+    "question": "V9多联机采用（）技术，实现快速制冷制热。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "变频控制",
+      "B": "强力模式",
+      "C": "快速启动",
+      "D": "智能调节"
+    },
+    "answer": "B",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 25,
+    "question": "V9多联机支持（）种语言显示。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "5",
+      "B": "8",
+      "C": "10",
+      "D": "12"
+    },
+    "answer": "C",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 26,
+    "question": "V9多联机采用（）技术，实现节能运行。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "变频控制",
+      "B": "智能调节",
+      "C": "EVI喷气增焓",
+      "D": "全直流变频"
+    },
+    "answer": "D",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 27,
+    "question": "V9多联机室内机噪音最低可达（）dB(A)。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "20",
+      "B": "22",
+      "C": "24",
+      "D": "26"
+    },
+    "answer": "B",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 28,
+    "question": "V9多联机采用（）技术，实现静音运行。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "低噪音风扇",
+      "B": "静音压缩机",
+      "C": "全直流变频",
+      "D": "多重降噪"
+    },
+    "answer": "D",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 29,
+    "question": "V9多联机支持（）种定时功能。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "3",
+      "B": "4",
+      "C": "5",
+      "D": "6"
+    },
+    "answer": "B",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 30,
+    "question": "V9多联机采用（）技术，实现精准控温。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "PID控制",
+      "B": "模糊控制",
+      "C": "自适应控制",
+      "D": "智能控制"
+    },
+    "answer": "A",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 31,
+    "question": "V9多联机支持（）种风速调节。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "3",
+      "B": "4",
+      "C": "5",
+      "D": "6"
+    },
+    "answer": "C",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 32,
+    "question": "V9多联机采用（）技术，实现自清洁功能。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "高温杀菌",
+      "B": "自动清洗",
+      "C": "智能清洁",
+      "D": "自清洁蒸发器"
+    },
+    "answer": "D",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 33,
+    "question": "V9多联机支持（）种摆风方式。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "3",
+      "B": "4",
+      "C": "5",
+      "D": "6"
+    },
+    "answer": "B",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 34,
+    "question": "V9多联机采用（）技术，实现远程控制。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "WiFi",
+      "B": "蓝牙",
+      "C": "红外",
+      "D": "zigbee"
+    },
+    "answer": "A",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 35,
+    "question": "V9多联机支持（）种故障自诊断功能。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "50",
+      "B": "100",
+      "C": "150",
+      "D": "200"
+    },
+    "answer": "C",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 36,
+    "question": "V9多联机采用（）技术，实现防霉菌功能。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "抗菌滤网",
+      "B": "UV杀菌",
+      "C": "银离子杀菌",
+      "D": "纳米涂层"
+    },
+    "answer": "C",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 37,
+    "question": "V9多联机支持（）种模式切换。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "4",
+      "B": "5",
+      "C": "6",
+      "D": "7"
+    },
+    "answer": "C",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 38,
+    "question": "V9多联机采用（）技术，实现除甲醛功能。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "活性炭过滤",
+      "B": "光触媒",
+      "C": "负离子",
+      "D": "纳米技术"
+    },
+    "answer": "B",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 39,
+    "question": "V9多联机支持（）种节能模式。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "2",
+      "B": "3",
+      "C": "4",
+      "D": "5"
+    },
+    "answer": "B",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 40,
+    "question": "V9多联机采用（）技术，实现智能除湿。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "变频除湿",
+      "B": "恒温除湿",
+      "C": "智能除湿",
+      "D": "精准除湿"
+    },
+    "answer": "B",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 41,
+    "question": "V9多联机支持（）种睡眠模式。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "2",
+      "B": "3",
+      "C": "4",
+      "D": "5"
+    },
+    "answer": "B",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 42,
+    "question": "V9多联机采用（）技术，实现智能联网。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "WiFi",
+      "B": "蓝牙",
+      "C": "5G",
+      "D": "物联网"
+    },
+    "answer": "D",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 43,
+    "question": "V9多联机支持（）种智能场景模式。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "5",
+      "B": "6",
+      "C": "7",
+      "D": "8"
+    },
+    "answer": "C",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 44,
+    "question": "V9多联机采用（）技术，实现语音控制。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "AI语音",
+      "B": "智能语音",
+      "C": "语音识别",
+      "D": "自然语言处理"
+    },
+    "answer": "A",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 45,
+    "question": "V9多联机支持（）种手机APP控制功能。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "10",
+      "B": "15",
+      "C": "20",
+      "D": "25"
+    },
+    "answer": "C",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 46,
+    "question": "V9多联机采用（）技术，实现智能学习。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "AI学习",
+      "B": "机器学习",
+      "C": "深度学习",
+      "D": "神经网络"
+    },
+    "answer": "A",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 47,
+    "question": "V9多联机支持（）种数据分析功能。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "5",
+      "B": "8",
+      "C": "10",
+      "D": "12"
+    },
+    "answer": "C",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 48,
+    "question": "V9多联机采用（）技术，实现智能预警。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "故障预警",
+      "B": "智能诊断",
+      "C": "预测性维护",
+      "D": "远程监控"
+    },
+    "answer": "C",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 49,
+    "question": "V9多联机支持（）种远程服务功能。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "3",
+      "B": "4",
+      "C": "5",
+      "D": "6"
+    },
+    "answer": "C",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 50,
+    "question": "V9多联机采用（）技术，实现智能节能。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "变频节能",
+      "B": "智能调节",
+      "C": "EVI节能",
+      "D": "全直流变频"
+    },
+    "answer": "D",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 51,
+    "question": "V9多联机支持（）种安装方式。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "3",
+      "B": "4",
+      "C": "5",
+      "D": "6"
+    },
+    "answer": "B",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 52,
+    "question": "V9多联机采用（）技术，实现快速安装。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "模块化设计",
+      "B": "快速连接",
+      "C": "即插即用",
+      "D": "智能安装"
+    },
+    "answer": "A",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 53,
+    "question": "V9多联机支持（）种维护方式。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "2",
+      "B": "3",
+      "C": "4",
+      "D": "5"
+    },
+    "answer": "B",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 54,
+    "question": "V9多联机采用（）技术，实现智能维护。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "远程监控",
+      "B": "智能诊断",
+      "C": "预测性维护",
+      "D": "自动报警"
+    },
+    "answer": "C",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 55,
+    "question": "V9多联机支持（）种配件选择。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "5",
+      "B": "8",
+      "C": "10",
+      "D": "12"
+    },
+    "answer": "C",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 56,
+    "question": "V9多联机采用（）技术，实现智能配件管理。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "物联网",
+      "B": "智能识别",
+      "C": "自动匹配",
+      "D": "云端管理"
+    },
+    "answer": "D",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 57,
+    "question": "V9多联机支持（）种外观颜色选择。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "2",
+      "B": "3",
+      "C": "4",
+      "D": "5"
+    },
+    "answer": "B",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 58,
+    "question": "V9多联机采用（）技术，实现智能外观设计。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "流线型设计",
+      "B": "隐藏式设计",
+      "C": "模块化设计",
+      "D": "个性化定制"
+    },
+    "answer": "D",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 59,
+    "question": "V9多联机支持（）种智能控制场景。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "5",
+      "B": "8",
+      "C": "10",
+      "D": "12"
+    },
+    "answer": "C",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 60,
+    "question": "V9多联机采用（）技术，实现智能场景联动。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "智能家居",
+      "B": "物联网",
+      "C": "AI控制",
+      "D": "云端联动"
+    },
+    "answer": "A",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 61,
+    "question": "美的V9多联机采用全直流变频技术。",
+    "type": "是非题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "是",
+      "B": "否"
+    },
+    "answer": "正确",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 62,
+    "question": "V9多联机支持手机APP远程控制。",
+    "type": "是非题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "是",
+      "B": "否"
+    },
+    "answer": "正确",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 63,
+    "question": "V9多联机采用EVI喷气增焓技术。",
+    "type": "是非题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "是",
+      "B": "否"
+    },
+    "answer": "正确",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 64,
+    "question": "V9多联机室内机支持自清洁功能。",
+    "type": "是非题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "是",
+      "B": "否"
+    },
+    "answer": "正确",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 65,
+    "question": "V9多联机室外机采用防锈处理。",
+    "type": "是非题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "是",
+      "B": "否"
+    },
+    "answer": "正确",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 66,
+    "question": "V9多联机支持语音控制功能。",
+    "type": "是非题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "是",
+      "B": "否"
+    },
+    "answer": "正确",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 67,
+    "question": "V9多联机采用智能除霜技术。",
+    "type": "是非题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "是",
+      "B": "否"
+    },
+    "answer": "正确",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 68,
+    "question": "V9多联机支持定时开关机功能。",
+    "type": "是非题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "是",
+      "B": "否"
+    },
+    "answer": "正确",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 69,
+    "question": "V9多联机采用多重降噪技术。",
+    "type": "是非题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "是",
+      "B": "否"
+    },
+    "answer": "正确",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 70,
+    "question": "V9多联机支持智能场景模式。",
+    "type": "是非题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "是",
+      "B": "否"
+    },
+    "answer": "正确",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 71,
+    "question": "V9多联机采用AI智能学习技术。",
+    "type": "是非题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "是",
+      "B": "否"
+    },
+    "answer": "正确",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 72,
+    "question": "V9多联机支持故障自诊断功能。",
+    "type": "是非题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "是",
+      "B": "否"
+    },
+    "answer": "正确",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 73,
+    "question": "V9多联机采用物联网技术。",
+    "type": "是非题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "是",
+      "B": "否"
+    },
+    "answer": "正确",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 74,
+    "question": "V9多联机支持远程监控功能。",
+    "type": "是非题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "是",
+      "B": "否"
+    },
+    "answer": "正确",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 75,
+    "question": "V9多联机采用预测性维护技术。",
+    "type": "是非题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "是",
+      "B": "否"
+    },
+    "answer": "正确",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 76,
+    "question": "V9多联机支持智能配件管理。",
+    "type": "是非题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "是",
+      "B": "否"
+    },
+    "answer": "正确",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 77,
+    "question": "V9多联机采用模块化设计。",
+    "type": "是非题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "是",
+      "B": "否"
+    },
+    "answer": "正确",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 78,
+    "question": "V9多联机支持个性化定制功能。",
+    "type": "是非题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "是",
+      "B": "否"
+    },
+    "answer": "正确",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 79,
+    "question": "V9多联机采用智能家居联动技术。",
+    "type": "是非题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "是",
+      "B": "否"
+    },
+    "answer": "正确",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 80,
+    "question": "V9多联机支持云端数据分析功能。",
+    "type": "是非题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "是",
+      "B": "否"
+    },
+    "answer": "正确",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 81,
+    "question": "V9多联机采用PID变频技术，实现±0.5℃精确控温。",
+    "type": "是非题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "是",
+      "B": "否"
+    },
+    "answer": "正确",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 82,
+    "question": "V9多联机室外机尺寸为950×450×1800mm。",
+    "type": "是非题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "是",
+      "B": "否"
+    },
+    "answer": "正确",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 83,
+    "question": "V9多联机噪音最低可达42dB(A)。",
+    "type": "是非题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "是",
+      "B": "否"
+    },
+    "answer": "正确",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 84,
+    "question": "V9多联机采用EVI喷气增焓技术，实现-30℃超低温制热。",
+    "type": "是非题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "是",
+      "B": "否"
+    },
+    "answer": "正确",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 85,
+    "question": "V9多联机支持7种室内机类型。",
+    "type": "是非题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "是",
+      "B": "否"
+    },
+    "answer": "正确",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 86,
+    "question": "V9多联机能效等级达到1级。",
+    "type": "是非题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "是",
+      "B": "否"
+    },
+    "answer": "正确",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 87,
+    "question": "V9多联机采用智能预测技术，实现智能除霜。",
+    "type": "是非题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "是",
+      "B": "否"
+    },
+    "answer": "正确",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 88,
+    "question": "V9多联机支持5种控制方式。",
+    "type": "是非题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "是",
+      "B": "否"
+    },
+    "answer": "正确",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 89,
+    "question": "V9多联机最大配管长度为150米。",
+    "type": "是非题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "是",
+      "B": "否"
+    },
+    "answer": "正确",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 90,
+    "question": "V9多联机最大高低差为50米。",
+    "type": "是非题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "是",
+      "B": "否"
+    },
+    "answer": "正确",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 91,
+    "question": "V9多联机采用强力模式技术，实现快速制冷制热。",
+    "type": "是非题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "是",
+      "B": "否"
+    },
+    "answer": "正确",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 92,
+    "question": "V9多联机支持10种语言显示。",
+    "type": "是非题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "是",
+      "B": "否"
+    },
+    "answer": "正确",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 93,
+    "question": "V9多联机采用全直流变频技术，实现节能运行。",
+    "type": "是非题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "是",
+      "B": "否"
+    },
+    "answer": "正确",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 94,
+    "question": "V9多联机室内机噪音最低可达22dB(A)。",
+    "type": "是非题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "是",
+      "B": "否"
+    },
+    "answer": "正确",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 95,
+    "question": "V9多联机采用多重降噪技术，实现静音运行。",
+    "type": "是非题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "是",
+      "B": "否"
+    },
+    "answer": "正确",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 96,
+    "question": "V9多联机支持4种定时功能。",
+    "type": "是非题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "是",
+      "B": "否"
+    },
+    "answer": "正确",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 97,
+    "question": "V9多联机采用PID控制技术，实现精准控温。",
+    "type": "是非题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "是",
+      "B": "否"
+    },
+    "answer": "正确",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 98,
+    "question": "V9多联机支持5种风速调节。",
+    "type": "是非题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "是",
+      "B": "否"
+    },
+    "answer": "正确",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 99,
+    "question": "V9多联机采用自清洁蒸发器技术，实现自清洁功能。",
+    "type": "是非题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {options": {
+      "A": "是",
+      "B": "否"
+    },
+    "answer": "正确",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 100,
+    "question": "V9多联机支持4种摆风方式。",
+    "type": "是非题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "是",
+      "B": "否"
+    },
+    "answer": "正确",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 101,
+    "question": "美的V9多联机的主要特点包括（）。",
+    "type": "多选题",
+    "difficulty": "中等",
+    "score": 2,
+    "options": {
+      "A": "全直流变频技术",
+      "B": "EVI喷气增焓技术",
+      "C": "智能除霜技术",
+      "D": "自清洁功能",
+      "E": "语音控制功能"
+    },
+    "answer": ["A", "B", "C", "D", "E"],
+    "user_answer": [],
+    "is_correct": null
+  },
+  {
+    "id": 102,
+    "question": "V9多联机的控制方式包括（）。",
+    "type": "多选题",
+    "difficulty": "中等",
+    "score": 2,
+    "options": {
+      "A": "线控器控制",
+      "B": "遥控器控制",
+      "C": "手机APP控制",
+      "D": "语音控制",
+      "E": "智能场景控制"
+    },
+    "answer": ["A", "B", "C", "D", "E"],
+    "user_answer": [],
+    "is_correct": null
+  },
+  {
+    "id": 103,
+    "question": "V9多联机的节能技术包括（）。",
+    "type": "多选题",
+    "difficulty": "中等",
+    "score": 2,
+    "options": {
+      "A": "全直流变频技术",
+      "B": "EVI喷气增焓技术",
+      "C": "智能除霜技术",
+      "D": "变频节能模式",
+      "E": "智能调节技术"
+    },
+    "answer": ["A", "B", "C", "D", "E"],
+    "user_answer": [],
+    "is_correct": null
+  },
+  {
+    "id": 104,
+    "question": "V9多联机的静音技术包括（）。",
+    "type": "多选题",
+    "difficulty": "中等",
+    "score": 2,
+    "options": {
+      "A": "低噪音风扇",
+      "B": "静音压缩机",
+      "C": "全直流变频",
+      "D": "多重降噪",
+      "E": "流线型设计"
+    },
+    "answer": ["A", "B", "C", "D", "E"],
+    "user_answer": [],
+    "is_correct": null
+  },
+  {
+    "id": 105,
+    "question": "V9多联机的智能功能包括（）。",
+    "type": "多选题",
+    "difficulty": "中等",
+    "score": 2,
+    "options": {
+      "A": "智能除霜",
+      "B": "智能学习",
+      "C": "智能场景",
+      "D": "智能诊断",
+      "E": "智能维护"
+    },
+    "answer": ["A", "B", "C", "D", "E"],
+    "user_answer": [],
+    "is_correct": null
+  },
+  {
+    "id": 106,
+    "question": "V9多联机的远程控制功能包括（）。",
+    "type": "多选题",
+    "difficulty": "中等",
+    "score": 2,
+    "options": {
+      "A": "手机APP控制",
+      "B": "语音控制",
+      "C": "远程监控",
+      "D": "远程诊断",
+      "E": "远程维护"
+    },
+    "answer": ["A", "B", "C", "D", "E"],
+    "user_answer": [],
+    "is_correct": null
+  },
+  {
+    "id": 107,
+    "question": "V9多联机的健康功能包括（）。",
+    "type": "多选题",
+    "difficulty": "中等",
+    "score": 2,
+    "options": {
+      "A": "自清洁功能",
+      "B": "防霉菌功能",
+      "C": "除甲醛功能",
+      "D": "负离子功能",
+      "E": "抗菌功能"
+    },
+    "answer": ["A", "B", "C", "D", "E"],
+    "user_answer": [],
+    "is_correct": null
+  },
+  {
+    "id": 108,
+    "question": "V9多联机的安装特点包括（）。",
+    "type": "多选题",
+    "difficulty": "中等",
+    "score": 2,
+    "options": {
+      "A": "模块化设计",
+      "B": "快速连接",
+      "C": "即插即用",
+      "D": "灵活安装",
+      "E": "智能安装"
+    },
+    "answer": ["A", "B", "C", "D", "E"],
+    "user_answer": [],
+    "is_correct": null
+  },
+  {
+    "id": 109,
+    "question": "V9多联机的维护功能包括（）。",
+    "type": "多选题",
+    "difficulty": "中等",
+    "score": 2,
+    "options": {
+      "A": "故障自诊断",
+      "B": "远程监控",
+      "C": "预测性维护",
+      "D": "自动报警",
+      "E": "智能维护"
+    },
+    "answer": ["A", "B", "C", "D", "E"],
+    "user_answer": [],
+    "is_correct": null
+  },
+  {
+    "id": 110,
+    "question": "V9多联机的智能场景模式包括（）。",
+    "type": "多选题",
+    "difficulty": "中等",
+    "score": 2,
+    "options": {
+      "A": "睡眠模式",
+      "B": "节能模式",
+      "C": "快速制冷",
+      "D": "快速制热",
+      "E": "智能联动"
+    },
+    "answer": ["A", "B", "C", "D", "E"],
+    "user_answer": [],
+    "is_correct": null
+  },
+  {
+    "id": 111,
+    "question": "V9多联机的技术参数包括（）。",
+    "type": "多选题",
+    "difficulty": "中等",
+    "score": 2,
+    "options": {
+      "A": "单模块最大46HP",
+      "B": "最多4台并联",
+      "C": "最大配管长度150米",
+      "D": "最大高低差50米",
+      "E": "能效等级1级"
+    },
+    "answer": ["A", "B", "C", "D", "E"],
+    "user_answer": [],
+    "is_correct": null
+  },
+  {
+    "id": 112,
+    "question": "V9多联机的适用场景包括（）。",
+    "type": "多选题",
+    "difficulty": "中等",
+    "score": 2,
+    "options": {
+      "A": "住宅",
+      "B": "商业",
+      "C": "工业",
+      "D": "公共建筑",
+      "E": "医疗机构"
+    },
+    "answer": ["A", "B", "C", "D", "E"],
+    "user_answer": [],
+    "is_correct": null
+  },
+  {
+    "id": 113,
+    "question": "V9多联机的室内机类型包括（）。",
+    "type": "多选题",
+    "difficulty": "中等",
+    "score": 2,
+    "options": {
+      "A": "壁挂式",
+      "B": "暗藏式",
+      "C": "柜式",
+      "D": "天花式",
+      "E": "风管式"
+    },
+    "answer": ["A", "B", "C", "D", "E"],
+    "user_answer": [],
+    "is_correct": null
+  },
+  {
+    "id": 114,
+    "question": "V9多联机的外观设计特点包括（）。",
+    "type": "多选题",
+    "difficulty": "中等",
+    "score": 2,
+    "options": {
+      "A": "流线型设计",
+      "B": "隐藏式设计",
+      "C": "模块化设计",
+      "D": "个性化定制",
+      "E": "多种颜色选择"
+    },
+    "answer": ["A", "B", "C", "D", "E"],
+    "user_answer": [],
+    "is_correct": null
+  },
+  {
+    "id": 115,
+    "question": "V9多联机的智能控制技术包括（）。",
+    "type": "多选题",
+    "difficulty": "中等",
+    "score": 2,
+    "options": {
+      "A": "AI语音控制",
+      "B": "手机APP控制",
+      "C": "智能场景控制",
+      "D": "智能家居联动",
+      "E": "云端管理"
+    },
+    "answer": ["A", "B", "C", "D", "E"],
+    "user_answer": [],
+    "is_correct": null
+  },
+  {
+    "id": 116,
+    "question": "V9多联机的数据分析功能包括（）。",
+    "type": "多选题",
+    "difficulty": "中等",
+    "score": 2,
+    "options": {
+      "A": "能耗分析",
+      "B": "运行分析",
+      "C": "故障分析",
+      "D": "使用习惯分析",
+      "E": "优化建议"
+    },
+    "answer": ["A", "B", "C", "D", "E"],
+    "user_answer": [],
+    "is_correct": null
+  },
+  {
+    "id": 117,
+    "question": "V9多联机的配件管理包括（）。",
+    "type": "多选题",
+    "difficulty": "中等",
+    "score": 2,
+    "options": {
+      "A": "智能识别",
+      "B": "自动匹配",
+      "C": "云端管理",
+      "D": "远程升级",
+      "E": "配件更换提醒"
+    },
+    "answer": ["A", "B", "C", "D", "E"],
+    "user_answer": [],
+    "is_correct": null
+  },
+  {
+    "id": 118,
+    "question": "V9多联机的服务支持包括（）。",
+    "type": "多选题",
+    "difficulty": "中等",
+    "score": 2,
+    "options": {
+      "A": "远程监控",
+      "B": "远程诊断",
+      "C": "远程维护",
+      "D": "在线客服",
+      "E": "上门服务"
+    },
+    "answer": ["A", "B", "C", "D", "E"],
+    "user_answer": [],
+    "is_correct": null
+  },
+  {
+    "id": 119,
+    "question": "V9多联机的质量保证包括（）。",
+    "type": "多选题",
+    "difficulty": "中等",
+    "score": 2,
+    "options": {
+      "A": "6年包修",
+      "B": "终身维护",
+      "C": "原厂配件",
+      "D": "专业安装",
+      "E": "定期回访"
+    },
+    "answer": ["A", "B", "C", "D", "E"],
+    "user_answer": [],
+    "is_correct": null
+  },
+  {
+    "id": 120,
+    "question": "V9多联机的创新技术包括（）。",
+    "type": "多选题",
+    "difficulty": "中等",
+    "score": 2,
+    "options": {
+      "A": "全直流变频技术",
+      "B": "EVI喷气增焓技术",
+      "C": "智能除霜技术",
+      "D": "自清洁技术",
+      "E": "AI智能学习技术"
+    },
+    "answer": ["A", "B", "C", "D", "E"],
+    "user_answer": [],
+    "is_correct": null
+  },
+  {
+    "id": 121,
+    "question": "美的V9多联机全系列采用喷气增焓涡旋式压缩机。",
+    "type": "是非题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "是",
+      "B": "否"
+    },
+    "answer": "正确",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 122,
+    "question": "V9多联机支持智能语音控制功能。",
+    "type": "是非题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "是",
+      "B": "否"
+    },
+    "answer": "正确",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 123,
+    "question": "V9多联机采用智能预测技术，实现精准除霜。",
+    "type": "是非题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "是",
+      "B": "否"
+    },
+    "answer": "正确",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 124,
+    "question": "V9多联机室内机支持自清洁蒸发器功能。",
+    "type": "是非题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "是",
+      "B": "否"
+    },
+    "answer": "正确",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 125,
+    "question": "V9多联机室外机采用防锈处理技术。",
+    "type": "是非题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "是",
+      "B": "否"
+    },
+    "answer": "正确",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 126,
+    "question": "美的V9多联机单模块最大（）HP，最多（）台并联。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "42,3",
+      "B": "42,4",
+      "C": "46,4",
+      "D": "46,3"
+    },
+    "answer": "D",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 127,
+    "question": "V9多联机通过全系列四面换热器设计提升了（）%的换热面积。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "15",
+      "B": "20",
+      "C": "25",
+      "D": "30"
+    },
+    "answer": "C",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 128,
+    "question": "V9多联机-30℃超低温制热运行时，制热量衰减不超过（）%。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "5",
+      "B": "10",
+      "C": "15",
+      "D": "20"
+    },
+    "answer": "B",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 129,
+    "question": "V9多联机在52℃高温制冷工况下，制冷量衰减不超过（）%。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "5",
+      "B": "10",
+      "C": "15",
+      "D": "20"
+    },
+    "answer": "B",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 130,
+    "question": "V9多联机采用双后备运转技术，可保证在（）%室内机故障时，系统仍能正常运行。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "5",
+      "B": "10",
+      "C": "15",
+      "D": "20"
+    },
+    "answer": "D",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 131,
+    "question": "V9多联机支持（）台室内机同时控制。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "64",
+      "B": "128",
+      "C": "256",
+      "D": "512"
+    },
+    "answer": "C",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 132,
+    "question": "V9多联机室内机与室外机最大配比率为（）%。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "110",
+      "B": "120",
+      "C": "130",
+      "D": "140"
+    },
+    "answer": "D",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 133,
+    "question": "V9多联机标配（）年包修服务。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "2",
+      "B": "3",
+      "C": "5",
+      "D": "6"
+    },
+    "answer": "D",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 134,
+    "question": "V9多联机采用（）技术，实现±0.5℃精确控温。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "PID变频",
+      "B": "EVI喷气增焓",
+      "C": "冷媒环",
+      "D": "双转子压缩机"
+    },
+    "answer": "A",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 135,
+    "question": "V9多联机室外机尺寸（宽×深×高）为（）mm。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "900×450×1750",
+      "B": "950×450×1800",
+      "C": "1000×450×1850",
+      "D": "1050×450×1900"
+    },
+    "answer": "B",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 136,
+    "question": "V9多联机噪音最低可达（）dB(A)。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "42",
+      "B": "45",
+      "C": "48",
+      "D": "51"
+    },
+    "answer": "A",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 137,
+    "question": "V9多联机采用（）技术，实现-30℃超低温制热。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "EVI喷气增焓",
+      "B": "双级压缩",
+      "C": "变频控制",
+      "D": "热泵技术"
+    },
+    "answer": "A",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 138,
+    "question": "V9多联机支持（）种室内机类型。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "5",
+      "B": "6",
+      "C": "7",
+      "D": "8"
+    },
+    "answer": "C",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 139,
+    "question": "V9多联机能效等级达到（）级。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "1",
+      "B": "2",
+      "C": "3",
+      "D": "4"
+    },
+    "answer": "A",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 140,
+    "question": "V9多联机采用（）技术，实现智能除霜。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "模糊控制",
+      "B": "智能预测",
+      "C": "自适应",
+      "D": "AI学习"
+    },
+    "answer": "B",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 141,
+    "question": "V9多联机支持（）种控制方式。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "3",
+      "B": "4",
+      "C": "5",
+      "D": "6"
+    },
+    "answer": "C",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 142,
+    "question": "V9多联机最大配管长度为（）米。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "100",
+      "B": "120",
+      "C": "150",
+      "D": "200"
+    },
+    "answer": "C",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 143,
+    "question": "V9多联机最大高低差为（）米。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "30",
+      "B": "40",
+      "C": "50",
+      "D": "60"
+    },
+    "answer": "C",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 144,
+    "question": "V9多联机采用（）技术，实现快速制冷制热。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "变频控制",
+      "B": "强力模式",
+      "C": "快速启动",
+      "D": "智能调节"
+    },
+    "answer": "B",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 145,
+    "question": "V9多联机支持（）种语言显示。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "5",
+      "B": "8",
+      "C": "10",
+      "D": "12"
+    },
+    "answer": "C",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 146,
+    "question": "V9多联机采用（）技术，实现节能运行。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "变频控制",
+      "B": "智能调节",
+      "C": "EVI喷气增焓",
+      "D": "全直流变频"
+    },
+    "answer": "D",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 147,
+    "question": "V9多联机室内机噪音最低可达（）dB(A)。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "20",
+      "B": "22",
+      "C": "24",
+      "D": "26"
+    },
+    "answer": "B",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 148,
+    "question": "V9多联机采用（）技术，实现静音运行。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "低噪音风扇",
+      "B": "静音压缩机",
+      "C": "全直流变频",
+      "D": "多重降噪"
+    },
+    "answer": "D",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 149,
+    "question": "V9多联机支持（）种定时功能。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "3",
+      "B": "4",
+      "C": "5",
+      "D": "6"
+    },
+    "answer": "B",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 150,
+    "question": "V9多联机采用（）技术，实现精准控温。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "PID控制",
+      "B": "模糊控制",
+      "C": "自适应控制",
+      "D": "智能控制"
+    },
+    "answer": "A",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 151,
+    "question": "V9多联机支持（）种风速调节。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "3",
+      "B": "4",
+      "C": "5",
+      "D": "6"
+    },
+    "answer": "C",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 152,
+    "question": "V9多联机采用（）技术，实现自清洁功能。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "高温杀菌",
+      "B": "自动清洗",
+      "C": "智能清洁",
+      "D": "自清洁蒸发器"
+    },
+    "answer": "D",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 153,
+    "question": "V9多联机支持（）种摆风方式。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "3",
+      "B": "4",
+      "C": "5",
+      "D": "6"
+    },
+    "answer": "B",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 154,
+    "question": "V9多联机采用（）技术，实现远程控制。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "WiFi",
+      "B": "蓝牙",
+      "C": "红外",
+      "D": "zigbee"
+    },
+    "answer": "A",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 155,
+    "question": "V9多联机支持（）种故障自诊断功能。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "50",
+      "B": "100",
+      "C": "150",
+      "D": "200"
+    },
+    "answer": "C",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 156,
+    "question": "V9多联机采用（）技术，实现防霉菌功能。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "抗菌滤网",
+      "B": "UV杀菌",
+      "C": "银离子杀菌",
+      "D": "纳米涂层"
+    },
+    "answer": "C",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 157,
+    "question": "V9多联机支持（）种模式切换。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "4",
+      "B": "5",
+      "C": "6",
+      "D": "7"
+    },
+    "answer": "C",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 158,
+    "question": "V9多联机采用（）技术，实现除甲醛功能。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "活性炭过滤",
+      "B": "光触媒",
+      "C": "负离子",
+      "D": "纳米技术"
+    },
+    "answer": "B",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 159,
+    "question": "V9多联机支持（）种节能模式。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "2",
+      "B": "3",
+      "C": "4",
+      "D": "5"
+    },
+    "answer": "B",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 160,
+    "question": "V9多联机采用（）技术，实现智能除湿。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "变频除湿",
+      "B": "恒温除湿",
+      "C": "智能除湿",
+      "D": "精准除湿"
+    },
+    "answer": "B",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 161,
+    "question": "美的V9多联机采用全直流变频技术。",
+    "type": "是非题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "是",
+      "B": "否"
+    },
+    "answer": "正确",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 162,
+    "question": "V9多联机支持手机APP远程控制。",
+    "type": "是非题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "是",
+      "B": "否"
+    },
+    "answer": "正确",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 163,
+    "question": "V9多联机采用EVI喷气增焓技术。",
+    "type": "是非题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "是",
+      "B": "否"
+    },
+    "answer": "正确",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 164,
+    "question": "V9多联机室内机支持自清洁功能。",
+    "type": "是非题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "是",
+      "B": "否"
+    },
+    "answer": "正确",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 165,
+    "question": "V9多联机室外机采用防锈处理。",
+    "type": "是非题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "是",
+      "B": "否"
+    },
+    "answer": "正确",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 166,
+    "question": "V9多联机支持语音控制功能。",
+    "type": "是非题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "是",
+      "B": "否"
+    },
+    "answer": "正确",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 167,
+    "question": "V9多联机采用智能除霜技术。",
+    "type": "是非题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "是",
+      "B": "否"
+    },
+    "answer": "正确",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 168,
+    "question": "V9多联机支持定时开关机功能。",
+    "type": "是非题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "是",
+      "B": "否"
+    },
+    "answer": "正确",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 169,
+    "question": "V9多联机采用多重降噪技术。",
+    "type": "是非题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "是",
+      "B": "否"
+    },
+    "answer": "正确",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 170,
+    "question": "V9多联机支持智能场景模式。",
+    "type": "是非题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "是",
+      "B": "否"
+    },
+    "answer": "正确",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 171,
+    "question": "美的V9多联机的主要特点包括（）。",
+    "type": "多选题",
+    "difficulty": "中等",
+    "score": 2,
+    "options": {
+      "A": "全直流变频技术",
+      "B": "EVI喷气增焓技术",
+      "C": "智能除霜技术",
+      "D": "自清洁功能",
+      "E": "语音控制功能"
+    },
+    "answer": ["A", "B", "C", "D", "E"],
+    "user_answer": [],
+    "is_correct": null
+  },
+  {
+    "id": 172,
+    "question": "V9多联机的控制方式包括（）。",
+    "type": "多选题",
+    "difficulty": "中等",
+    "score": 2,
+    "options": {
+      "A": "线控器控制",
+      "B": "遥控器控制",
+      "C": "手机APP控制",
+      "D": "语音控制",
+      "E": "智能场景控制"
+    },
+    "answer": ["A", "B", "C", "D", "E"],
+    "user_answer": [],
+    "is_correct": null
+  },
+  {
+    "id": 173,
+    "question": "V9多联机的节能技术包括（）。",
+    "type": "多选题",
+    "difficulty": "中等",
+    "score": 2,
+    "options": {
+      "A": "全直流变频技术",
+      "B": "EVI喷气增焓技术",
+      "C": "智能除霜技术",
+      "D": "变频节能模式",
+      "E": "智能调节技术"
+    },
+    "answer": ["A", "B", "C", "D", "E"],
+    "user_answer": [],
+    "is_correct": null
+  },
+  {
+    "id": 174,
+    "question": "V9多联机的静音技术包括（）。",
+    "type": "多选题",
+    "difficulty": "中等",
+    "score": 2,
+    "options": {
+      "A": "低噪音风扇",
+      "B": "静音压缩机",
+      "C": "全直流变频",
+      "D": "多重降噪",
+      "E": "流线型设计"
+    },
+    "answer": ["A", "B", "C", "D", "E"],
+    "user_answer": [],
+    "is_correct": null
+  },
+  {
+    "id": 175,
+    "question": "V9多联机的智能功能包括（）。",
+    "type": "多选题",
+    "difficulty": "中等",
+    "score": 2,
+    "options": {
+      "A": "智能除霜",
+      "B": "智能学习",
+      "C": "智能场景",
+      "D": "智能诊断",
+      "E": "智能维护"
+    },
+    "answer": ["A", "B", "C", "D", "E"],
+    "user_answer": [],
+    "is_correct": null
+  },
+  {
+    "id": 176,
+    "question": "V9多联机的远程控制功能包括（）。",
+    "type": "多选题",
+    "difficulty": "中等",
+    "score": 2,
+    "options": {
+      "A": "手机APP控制",
+      "B": "语音控制",
+      "C": "远程监控",
+      "D": "远程诊断",
+      "E": "远程维护"
+    },
+    "answer": ["A", "B", "C", "D", "E"],
+    "user_answer": [],
+    "is_correct": null
+  },
+  {
+    "id": 177,
+    "question": "V9多联机的健康功能包括（）。",
+    "type": "多选题",
+    "difficulty": "中等",
+    "score": 2,
+    "options": {
+      "A": "自清洁功能",
+      "B": "防霉菌功能",
+      "C": "除甲醛功能",
+      "D": "负离子功能",
+      "E": "抗菌功能"
+    },
+    "answer": ["A", "B", "C", "D", "E"],
+    "user_answer": [],
+    "is_correct": null
+  },
+  {
+    "id": 178,
+    "question": "V9多联机的安装特点包括（）。",
+    "type": "多选题",
+    "difficulty": "中等",
+    "score": 2,
+    "options": {
+      "A": "模块化设计",
+      "B": "快速连接",
+      "C": "即插即用",
+      "D": "灵活安装",
+      "E": "智能安装"
+    },
+    "answer": ["A", "B", "C", "D", "E"],
+    "user_answer": [],
+    "is_correct": null
+  },
+  {
+    "id": 179,
+    "question": "V9多联机的维护功能包括（）。",
+    "type": "多选题",
+    "difficulty": "中等",
+    "score": 2,
+    "options": {
+      "A": "故障自诊断",
+      "B": "远程监控",
+      "C": "预测性维护",
+      "D": "自动报警",
+      "E": "智能维护"
+    },
+    "answer": ["A", "B", "C", "D", "E"],
+    "user_answer": [],
+    "is_correct": null
+  },
+  {
+    "id": 180,
+    "question": "V9多联机的智能场景模式包括（）。",
+    "type": "多选题",
+    "difficulty": "中等",
+    "score": 2,
+    "options": {
+      "A": "睡眠模式",
+      "B": "节能模式",
+      "C": "快速制冷",
+      "D": "快速制热",
+      "E": "智能联动"
+    },
+    "answer": ["A", "B", "C", "D", "E"],
+    "user_answer": [],
+    "is_correct": null
+  },
+  {
+    "id": 181,
+    "question": "美的V9多联机单模块最大（）HP，最多（）台并联。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "42,3",
+      "B": "42,4",
+      "C": "46,4",
+      "D": "46,3"
+    },
+    "answer": "D",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 182,
+    "question": "V9多联机通过全系列四面换热器设计提升了（）%的换热面积。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "15",
+      "B": "20",
+      "C": "25",
+      "D": "30"
+    },
+    "answer": "C",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 183,
+    "question": "V9多联机-30℃超低温制热运行时，制热量衰减不超过（）%。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "5",
+      "B": "10",
+      "C": "15",
+      "D": "20"
+    },
+    "answer": "B",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 184,
+    "question": "V9多联机在52℃高温制冷工况下，制冷量衰减不超过（）%。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "5",
+      "B": "10",
+      "C": "15",
+      "D": "20"
+    },
+    "answer": "B",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 185,
+    "question": "V9多联机采用双后备运转技术，可保证在（）%室内机故障时，系统仍能正常运行。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "5",
+      "B": "10",
+      "C": "15",
+      "D": "20"
+    },
+    "answer": "D",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 186,
+    "question": "V9多联机支持（）台室内机同时控制。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "64",
+      "B": "128",
+      "C": "256",
+      "D": "512"
+    },
+    "answer": "C",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 187,
+    "question": "V9多联机室内机与室外机最大配比率为（）%。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "110",
+      "B": "120",
+      "C": "130",
+      "D": "140"
+    },
+    "answer": "D",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 188,
+    "question": "V9多联机标配（）年包修服务。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "2",
+      "B": "3",
+      "C": "5",
+      "D": "6"
+    },
+    "answer": "D",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 189,
+    "question": "V9多联机采用（）技术，实现±0.5℃精确控温。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "PID变频",
+      "B": "EVI喷气增焓",
+      "C": "冷媒环",
+      "D": "双转子压缩机"
+    },
+    "answer": "A",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 190,
+    "question": "V9多联机室外机尺寸（宽×深×高）为（）mm。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "900×450×1750",
+      "B": "950×450×1800",
+      "C": "1000×450×1850",
+      "D": "1050×450×1900"
+    },
+    "answer": "B",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 191,
+    "question": "V9多联机噪音最低可达（）dB(A)。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "42",
+      "B": "45",
+      "C": "48",
+      "D": "51"
+    },
+    "answer": "A",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 192,
+    "question": "V9多联机采用（）技术，实现-30℃超低温制热。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "EVI喷气增焓",
+      "B": "双级压缩",
+      "C": "变频控制",
+      "D": "热泵技术"
+    },
+    "answer": "A",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 193,
+    "question": "V9多联机支持（）种室内机类型。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "5",
+      "B": "6",
+      "C": "7",
+      "D": "8"
+    },
+    "answer": "C",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 194,
+    "question": "V9多联机能效等级达到（）级。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "1",
+      "B": "2",
+      "C": "3",
+      "D": "4"
+    },
+    "answer": "A",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 195,
+    "question": "V9多联机采用（）技术，实现智能除霜。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "模糊控制",
+      "B": "智能预测",
+      "C": "自适应",
+      "D": "AI学习"
+    },
+    "answer": "B",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 196,
+    "question": "V9多联机支持（）种控制方式。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "3",
+      "B": "4",
+      "C": "5",
+      "D": "6"
+    },
+    "answer": "C",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 197,
+    "question": "V9多联机最大配管长度为（）米。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "100",
+      "B": "120",
+      "C": "150",
+      "D": "200"
+    },
+    "answer": "C",
+    "user_answer": "",
+    "is_correct": null
+  },
+  {
+    "id": 198,
+    "question": "V9多联机最大高低差为（）米。",
+    "type": "单选题",
+    "difficulty": "中等",
+    "score": 1,
+    "options": {
+      "A": "30",
